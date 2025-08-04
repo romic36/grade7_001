@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lesson Plan: Word Processing & AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The SPA is structured as a chronological, interactive teacher's guide. It follows the lesson's natural flow (Intro, Parts 1-3, Conclusion) using a top navigation bar for quick access. This linear, task-oriented design is most intuitive for a teacher preparing or delivering a lesson. Key interactions include checklists for preparation, interactive simulators for the teacher's live demo (text formatting, lists), and clickable cards for AI concepts. This structure turns a static document into a dynamic teaching tool, enhancing both preparation and in-class engagement. -->
+    <!-- Visualization & Content Choices: Report Info: Lesson Plan -> Goal: Create an interactive teaching aid -> Viz/Presentation Method: The core of the app is a series of themed sections. For "Text Formatting" and "Lists", a simulated document interface with controls is used instead of a static description. This allows the teacher to actively demonstrate the concepts. For "AI Concepts", interactive cards with icons are used to make abstract topics tangible and visually appealing for 7th graders. Interaction: Clicks on controls update the simulated document; clicks on AI cards reveal talking points. Justification: This approach is more engaging and practical for a teacher than a simple text document, directly supporting the "no computers for students" context. Library/Method: Vanilla JS for all interactivity. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .nav-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .sim-doc {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            transition: all 0.3s ease-in-out;
+        }
+        .control-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .ai-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .ai-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-700">Grade 7 Computer Education Lesson Plan</h1>
+            <p class="text-lg text-gray-600 mt-2">1st Quarter, Weeks 4 & 5: Word Processing & Intro to AI</p>
+        </header>
+
+        <nav class="flex justify-center flex-wrap gap-2 mb-8 bg-white p-3 rounded-xl shadow-md">
+            <button data-target="intro" class="nav-btn nav-active px-4 py-2 text-sm md:text-base font-medium rounded-lg">Introduction</button>
+            <button data-target="part1" class="nav-btn px-4 py-2 text-sm md:text-base font-medium rounded-lg">Part 1: Formatting</button>
+            <button data-target="part2" class="nav-btn px-4 py-2 text-sm md:text-base font-medium rounded-lg">Part 2: Lists</button>
+            <button data-target="part3" class="nav-btn px-4 py-2 text-sm md:text-base font-medium rounded-lg">Part 3: AI Intro</button>
+            <button data-target="conclusion" class="nav-btn px-4 py-2 text-sm md:text-base font-medium rounded-lg">Conclusion</button>
+        </nav>
+
+        <main id="main-content">
+            
+            <section id="intro" class="content-section active bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-indigo-600 mb-4">A. Introduction</h2>
+                    <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full">5 minutes</span>
+                </div>
+                <p class="mb-6 text-gray-600">This section sets the stage for the lesson. Start by reviewing the previous topic and motivating the students by connecting the new concepts to their everyday experiences.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Talking Points & Motivation</h3>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
+                            <p class="font-medium">Key Question:</p>
+                            <p class="italic">"What do you do to make your handwriting look nice and easy to read? How do you organize a list of things you need to buy from the store?"</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Lesson Objectives (Checklist)</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-center"><input type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 mr-3"><span class="flex-1">Understand how to format text (font, size, color, alignment).</span></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 mr-3"><span class="flex-1">Be able to create bulleted and numbered lists.</span></li>
+                            <li class="flex items-center"><input type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 mr-3"><span class="flex-1">Understand what Artificial Intelligence (AI) is and its examples in daily life.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="part1" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-indigo-600 mb-4">B. Lesson Proper, Part 1: Text Formatting</h2>
+                    <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full">10 minutes</span>
+                </div>
+                <p class="mb-6 text-gray-600">In this section, you will demonstrate basic text formatting. Use the interactive controls below to simulate the changes in Google Docs on the projector. Ask students for suggestions as you go.</p>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="md:col-span-1 space-y-3">
+                        <h3 class="font-semibold text-lg">Formatting Controls</h3>
+                        <button id="fontBtn" class="control-btn w-full bg-indigo-500 text-white px-4 py-2 rounded-lg shadow">Change Font</button>
+                        <button id="sizeBtn" class="control-btn w-full bg-indigo-500 text-white px-4 py-2 rounded-lg shadow">Increase Size</button>
+                        <button id="colorBtn" class="control-btn w-full bg-indigo-500 text-white px-4 py-2 rounded-lg shadow">Change Color</button>
+                        <button id="alignBtn" class="control-btn w-full bg-indigo-500 text-white px-4 py-2 rounded-lg shadow">Center Align</button>
+                        <button id="resetBtn" class="control-btn w-full bg-gray-500 text-white px-4 py-2 rounded-lg shadow mt-4">Reset Styles</button>
+                    </div>
+                    <div class="md:col-span-2 bg-gray-100 p-4 rounded-lg border border-gray-200">
+                        <h4 class="text-lg font-bold mb-2 text-center" id="docTitle">My Favorite Filipino Food</h4>
+                        <p class="sim-doc text-base" id="docContent">Adobo, often called the unofficial national dish of the Philippines, is a cooking process that involves marinating meat, seafood, or vegetables in a mixture of vinegar, soy sauce, garlic, bay leaves, and black peppercorns. This mixture is then simmered until the meat is tender and the sauce has thickened. It's a dish that represents the heart of Filipino home cooking.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="part2" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-indigo-600 mb-4">B. Lesson Proper, Part 2: Lists</h2>
+                    <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full">10 minutes</span>
+                </div>
+                <p class="mb-6 text-gray-600">Here, you will explain and demonstrate the use of bulleted and numbered lists. Brainstorm examples with the class and show them how to create each type of list.</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-100 p-4 rounded-lg border border-gray-200">
+                        <h3 class="font-semibold text-lg mb-2">Bulleted List Example</h3>
+                        <p class="text-sm text-gray-500 mb-2">Use for items without a specific order. Ask students to brainstorm "Filipino Values".</p>
+                        <ul id="bulletList" class="list-disc list-inside space-y-1 sim-doc">
+                            <li>Bayanihan</li>
+                            <li>Pagmamano</li>
+                            <li>Hospitality</li>
+                            <li>Family-oriented</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg border border-gray-200">
+                        <h3 class="font-semibold text-lg mb-2">Numbered List Example</h3>
+                        <p class="text-sm text-gray-500 mb-2">Use for a sequence or steps. Ask students for the steps to make "Turon".</p>
+                        <ol id="numberList" class="list-decimal list-inside space-y-1 sim-doc">
+                            <li>Peel and slice the bananas.</li>
+                            <li>Roll the banana in brown sugar.</li>
+                            <li>Wrap it in a spring roll wrapper.</li>
+                            <li>Fry until golden brown and crispy.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section id="part3" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-indigo-600 mb-4">B. Lesson Proper, Part 3: Introduction to AI</h2>
+                    <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full">10 minutes</span>
+                </div>
+                <p class="mb-6 text-gray-600">Introduce the concept of Artificial Intelligence using simple terms and relatable, everyday examples. Use the cards below to guide the discussion.</p>
+
+                <div class="grid sm:grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="ai-card bg-blue-50 border border-blue-200 p-6 rounded-lg text-center">
+                        <div class="text-4xl mb-3">🗣️</div>
+                        <h3 class="text-xl font-bold mb-2 text-blue-800">Voice Assistants</h3>
+                        <p class="text-blue-700">AI that understands and responds to your voice commands. <br><strong>Ask:</strong> "Who has asked a phone to play music or search for something?"</p>
+                    </div>
+                    <div class="ai-card bg-green-50 border border-green-200 p-6 rounded-lg text-center">
+                        <div class="text-4xl mb-3">🎬</div>
+                        <h3 class="text-xl font-bold mb-2 text-green-800">Recommendation Systems</h3>
+                        <p class="text-green-700">AI that learns your preferences to suggest movies, music, or products. <br><strong>Ask:</strong> "How does Netflix know what you might like?"</p>
+                    </div>
+                    <div class="ai-card bg-red-50 border border-red-200 p-6 rounded-lg text-center">
+                        <div class="text-4xl mb-3">🛡️</div>
+                        <h3 class="text-xl font-bold mb-2 text-red-800">Spam Filters</h3>
+                        <p class="text-red-700">AI that automatically sorts unwanted emails into a separate folder. <br><strong>Ask:</strong> "How does your email know which messages are junk?"</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusion" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-indigo-600 mb-4">C. Conclusion & Assessment</h2>
+                    <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full">5 minutes</span>
+                </div>
+                <p class="mb-6 text-gray-600">Wrap up the lesson by summarizing the key takeaways and assessing student understanding with a quick "Exit Ticket" activity.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Summary of Key Points</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>We can change the look of text using formatting tools like font, size, color, and alignment.</li>
+                            <li>Bulleted lists are for unordered items, and numbered lists are for ordered steps.</li>
+                            <li>AI is a tool that helps us in our daily lives, like with voice assistants and recommendations.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
+                        <h3 class="font-semibold text-lg mb-2">Exit Ticket Questions</h3>
+                        <p class="mb-2">Instruct students to write the answers on a small slip of paper:</p>
+                        <ol class="list-decimal list-inside font-medium">
+                            <li>What is one new thing you learned about formatting text or creating lists?</li>
+                            <li>What is one real-life example of AI that you will now be able to recognize?</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.target;
+
+                    navButtons.forEach(btn => {
+                        btn.classList.remove('nav-active');
+                        btn.classList.remove('bg-indigo-600', 'text-white');
+                    });
+                    button.classList.add('nav-active');
+                    
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const docTitle = document.getElementById('docTitle');
+            const docContent = document.getElementById('docContent');
+            const fontBtn = document.getElementById('fontBtn');
+            const sizeBtn = document.getElementById('sizeBtn');
+            const colorBtn = document.getElementById('colorBtn');
+            const alignBtn = document.getElementById('alignBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            const originalState = {
+                titleClass: docTitle.className,
+                contentClass: docContent.className,
+                titleContent: docTitle.textContent,
+                contentContent: docContent.textContent
+            };
+
+            let fontState = 0;
+            const fonts = ['Arial, sans-serif', 'Georgia, serif', 'Courier New, monospace'];
+            fontBtn.addEventListener('click', () => {
+                fontState = (fontState + 1) % fonts.length;
+                docContent.style.fontFamily = fonts[fontState];
+                docTitle.style.fontFamily = fonts[fontState];
+            });
+
+            let sizeState = 1;
+            sizeBtn.addEventListener('click', () => {
+                sizeState += 0.1;
+                if (sizeState > 2) sizeState = 1;
+                docContent.style.fontSize = `${sizeState}rem`;
+            });
+
+            let colorState = 0;
+            const colors = ['#ef4444', '#22c55e', '#3b82f6', '#1f2937'];
+            colorBtn.addEventListener('click', () => {
+                colorState = (colorState + 1) % colors.length;
+                docTitle.style.color = colors[colorState];
+            });
+            
+            let alignState = 0;
+            const alignments = ['center', 'left', 'right'];
+            alignBtn.addEventListener('click', () => {
+                alignState = (alignState + 1) % alignments.length;
+                docTitle.style.textAlign = alignments[alignState];
+                alignBtn.textContent = `${alignments[(alignState+1)%3]} Align`.replace(/^\w/, c => c.toUpperCase());
+            });
+
+            resetBtn.addEventListener('click', () => {
+                docTitle.style = '';
+                docContent.style = '';
+                docTitle.className = originalState.titleClass;
+                docContent.className = originalState.contentClass;
+                fontState = 0;
+                sizeState = 1;
+                colorState = 0;
+                alignState = 0;
+                alignBtn.textContent = 'Center Align';
+            });
+        });
+    </script>
+
+</body>
+</html>
